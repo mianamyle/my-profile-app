@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>My Profile App</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== APP CONTAINER ===== */
+        .app-container {
+            background: white;
+            max-width: 450px;
+            width: 100%;
+            padding: 30px 25px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        /* ===== TITLE ===== */
+        .app-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a3c5e;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .app-title .my {
+            color: #1a3c5e;
+        }
+
+        .app-title .profile {
+            color: #000000;
+        }
+
+        /* ===== FORM GROUPS ===== */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #000000;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== BUTTONS ===== */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin: 25px 0 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-display {
+            background: #000000;
+            color: white;
+        }
+
+        .btn-display:hover {
+            background: #222222;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-display:active {
+            transform: translateY(0);
+        }
+
+        .btn-clear {
+            background: #000000;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #222222;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-clear:active {
+            transform: translateY(0);
+        }
+
+        /* ===== OUTPUT AREA (COMPACT - CLOSE SPACING) ===== */
+        .output-container {
+            background: transparent;
+            border-radius: 12px;
+            padding: 0px;
+            min-height: 50px;
+            border: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .output-container.has-content {
+            background: #f8f9fa;
+            padding: 18px 20px;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+        }
+
+        .output-container.has-error {
+            background: #fff5f5;
+            padding: 18px 20px;
+            border: 1px solid #ffd4d4;
+            border-radius: 12px;
+        }
+
+        #lblOutput {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #222;
+            white-space: pre-line;
+            text-align: left;
+            width: 100%;
+        }
+
+        #lblOutput .highlight {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        #lblOutput .error {
+            color: #dc3545;
+            font-weight: 600;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 20px 15px 30px;
+            }
+
+            .app-title {
+                font-size: 22px;
+            }
+
+            .btn {
+                font-size: 14px;
+                padding: 12px 15px;
+            }
+
+            .form-group input {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            #lblOutput {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- TITLE -->
+        <h1 class="app-title">
+            <span class="my">My </span>
+            <span class="profile">Profile</span>
+            <span class="my"> App</span>
+        </h1>
+
+        <!-- NAME -->
+        <div class="form-group">
+            <label for="txtName">Name:</label>
+            <input type="text" id="txtName" autocomplete="off">
+        </div>
+
+        <!-- COURSE -->
+        <div class="form-group">
+            <label for="txtCourse">Course:</label>
+            <input type="text" id="txtCourse" autocomplete="off">
+        </div>
+
+        <!-- AGE -->
+        <div class="form-group">
+            <label for="txtAge">Age:</label>
+            <input type="text" id="txtAge" inputmode="numeric" autocomplete="off">
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="button-group">
+            <button class="btn btn-display" id="btnDisplay">Display</button>
+            <button class="btn btn-clear" id="btnClear">Clear</button>
+        </div>
+
+        <!-- OUTPUT (COMPACT) -->
+        <div class="output-container" id="outputContainer">
+            <div id="lblOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  JavaScript Code - My Profile App
+        //  Prelim Practical Exam
+        // ============================================================
+
+        // --- Get DOM elements ---
+        const txtName = document.getElementById('txtName');
+        const txtCourse = document.getElementById('txtCourse');
+        const txtAge = document.getElementById('txtAge');
+        const btnDisplay = document.getElementById('btnDisplay');
+        const btnClear = document.getElementById('btnClear');
+        const lblOutput = document.getElementById('lblOutput');
+        const outputContainer = document.getElementById('outputContainer');
+
+        // --- Function to display student information ---
+        function displayInformation() {
+            // Get values from text boxes
+            const name = txtName.value.trim();
+            const course = txtCourse.value.trim();
+            const age = txtAge.value.trim();
+
+            // --- Input Validation ---
+            if (name === '' || course === '' || age === '') {
+                // Show error message
+                lblOutput.innerHTML = '<span class="error">Please complete all the required fields.</span>';
+                outputContainer.classList.remove('has-content');
+                outputContainer.classList.add('has-error');
+                return;
+            }
+
+            // Validate age - must contain only numbers
+            if (!/^\d+$/.test(age)) {
+                lblOutput.innerHTML = '<span class="error">Please enter a valid age (numbers only).</span>';
+                outputContainer.classList.remove('has-content');
+                outputContainer.classList.add('has-error');
+                return;
+            }
+
+            // --- Display formatted information (COMPACT - NO EXTRA SPACES) ---
+            lblOutput.innerHTML = 
+                'Name: <span class="highlight">' + name + '</span><br>' +
+                'Course: <span class="highlight">' + course + '</span><br>' +
+                'Age: <span class="highlight">' + age + ' years old</span>';
+            
+            outputContainer.classList.add('has-content');
+            outputContainer.classList.remove('has-error');
+        }
+
+        // --- Function to clear all fields ---
+        function clearFields() {
+            txtName.value = '';
+            txtCourse.value = '';
+            txtAge.value = '';
+            lblOutput.innerHTML = '';
+            outputContainer.classList.remove('has-content');
+            outputContainer.classList.remove('has-error');
+        }
+
+        // --- Event: Display Button Click ---
+        btnDisplay.addEventListener('click', function() {
+            displayInformation();
+        });
+
+        // --- Event: Clear Button Click ---
+        btnClear.addEventListener('click', function() {
+            clearFields();
+        });
+
+        // --- Press Enter key to submit ---
+        txtName.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                txtCourse.focus();
+            }
+        });
+
+        txtCourse.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                txtAge.focus();
+            }
+        });
+
+        txtAge.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                displayInformation();
+            }
+        });
+
+        // ============================================================
+        //  CONSOLE TEST (For debugging)
+        // ============================================================
+        console.log('My Profile App loaded successfully!');
+        console.log('App ready. Enter information and click Display.');
+    </script>
+</body>
+</html>
